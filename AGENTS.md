@@ -9,7 +9,7 @@ I am willing to use AI-generated code for secondary engineering tasks, including
 - Google Drive mounting.
 - Directory and file management.
 - Dataset downloading and extraction.
-- Kaggle API configuration.
+- Kaggle dataset downloads and cache management with `kagglehub`.
 - Checkpoint and result file management.
 - GitHub-related workflows.
 
