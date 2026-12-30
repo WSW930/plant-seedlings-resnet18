@@ -61,7 +61,9 @@ The final deliverable should be a reproducible, well-organized, and understandab
 
 ## 4. Current Notebook Structure
 
-The following cell structure represents the initial implementation plan as of December 11, 2026.
+[Exp00 notebook](notebooks/01_plant_seedlings_resnet18_baseline.ipynb) · Updated December 30, 2026 (Day 20)
+
+Cells 0–9 cover setup and the data pipeline. Part 3 starts at Cell 10. Cells 0–13 are implemented. Cells 14–18 are planned for the frozen ResNet18 baseline with basic transforms.
 
 | Cell | Description |
 |---|---|
@@ -75,8 +77,26 @@ The following cell structure represents the initial implementation plan as of De
 | 7 | Train/Validation/Test Splitting Strategy |
 | 8 | Image Transforms |
 | 9 | Dataset and DataLoader Construction |
-| 10 | Batch Shape and Data Integrity Verification |
+| 10 | Model Construction and Configuration |
+| 11 | Loss Function and Optimizer Configuration |
+| 12 | Training and Validation Functions |
+| 13 | Training Loop and Early Stopping |
+| 14 | Training History and Learning Curves |
+| 15 | Best Checkpoint Evaluation and Validation Predictions |
+| 16 | Per-Class Errors and Confusion Matrix |
+| 17 | Misclassified Image Gallery |
+| 18 | Exp00 Summary and Exp01 Comparison Plan (Markdown) |
 
-Subsequent cells will cover pretrained model construction, training and validation loops, early stopping, cross-validation, test inference, performance analysis, misclassification analysis, and fine-tuning experiments.
+### Part 3 completion criteria
 
-This structure is an initial blueprint rather than a fixed specification. It may evolve as implementation progresses.
+Cell 13 already trained the baseline on the selected fold. The lowest validation loss was **0.506013 at epoch 29 of 30**, with **83.99% validation accuracy**. This is a single-fold result.
+
+- **14** — Plot training and validation loss and accuracy against epoch. Mark epoch 29 and describe the generalization gap. Use the in-memory history if available. Otherwise recover all 30 rows from the saved Cell 13 output before rerunning anything. Label recovered values as rounded and save the table separately.
+- **15** — Restore `Exp00_best.pt` with the same fold, class mapping and evaluation transforms. Use evaluation mode without gradients. Record the sample ID or path, true class, predicted class and top probability for every validation image. Check unique coverage and compare sample-weighted loss and accuracy with Cell 13 at the reported precision. Investigate discrepancies before continuing.
+- **16** — Reuse Cell 15 predictions. Report support, error count and error rate per true class. Show counts and row-normalized rates in a 12 × 12 matrix (rows = true, columns = predicted). Check that off-diagonal counts sum to total errors. Rank the top three directed confusions by count and inspect their reverse directions.
+- **17** — Show up to three examples per leading confusion using the recorded paths. Caption each with truth, prediction and model probability. Separate visible similarities from hypotheses about causes.
+- **18** — Summarize the baseline settings, fold, best epoch, validation metrics, main confusions and limitations. Define the Exp01 fine-tuning hypothesis and keep the split, basic transforms, metrics and checkpoint selection rule fixed. Document any optimizer changes.
+
+### Beyond Exp00
+
+Compare experiments on validation data. For stratified five-fold comparisons, use identical folds and reset the model, optimizer and stopping state for every fold. Report mean and standard deviation across folds. Once the configuration and training duration are fixed, train the final model on the development set and evaluate once on the held-out test set. Keep test results out of model selection and error-driven tuning.
